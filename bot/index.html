@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tripmaru crawler</title>
+  <meta name="description" content="What the Tripmaru crawler reads, how it behaves, and how to stop it.">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <a class="brand" href="/">Tripmaru</a>
+      <nav class="top-links" aria-label="Site">
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <h1>Tripmaru crawler</h1>
+      <p class="lede">If you saw this address in your server logs, this page explains who we are and how to stop us.</p>
+    </section>
+
+    <section class="block">
+      <h2>How it identifies itself</h2>
+      <p>Every request carries this User-Agent, including requests for robots.txt:</p>
+      <pre><code>Tripmaru/0.1 (+https://tripmaru.com/bot)</code></pre>
+      <p>It never pretends to be a web browser.</p>
+    </section>
+
+    <section class="block">
+      <h2>What it reads</h2>
+      <ul>
+        <li>Open data published for reuse, such as government datasets.</li>
+        <li>The official APIs of Wikipedia, Wikidata and OpenStreetMap's place search, within their published usage policies.</li>
+        <li>Official websites of attractions, only for facts such as opening hours.</li>
+      </ul>
+      <p>It does not read websites that block crawlers or whose terms forbid automated access.</p>
+    </section>
+
+    <section class="block">
+      <h2>How it behaves</h2>
+      <ul>
+        <li>It reads your robots.txt and obeys it. (On the APIs listed above, it follows each API's own usage policy, which allows automated requests.)</li>
+        <li>It reads slowly: a fixed pause between requests and a small daily limit for each website.</li>
+        <li>It never logs in, fills in forms or gets past a bot check.</li>
+        <li>It keeps a receipt of each request (address, time, size), not a copy of your pages.</li>
+      </ul>
+    </section>
+
+    <section class="block">
+      <h2>How to stop it</h2>
+      <p>Add this to your robots.txt and it will not read your site again:</p>
+      <pre><code>User-agent: Tripmaru
+Disallow: /</code></pre>
+      <p>Or email <a href="mailto:hello@tripmaru.com">hello@tripmaru.com</a> and we will remove your site by hand.</p>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <div class="wrap">
+      <p>© 2026 Tripmaru</p>
+      <p><a href="/">Home</a></p>
+    </div>
+  </footer>
+</body>
+</html>
